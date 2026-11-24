@@ -1,0 +1,7 @@
+@startuml
+title Get CA Certificates
+participant "Secure Node /\nSecure Application" as cr
+participant "Enrollment Service" as es
+cr -> es : Get CA Certificates Request
+es --> cr : Get CA Certificates Response
+@enduml

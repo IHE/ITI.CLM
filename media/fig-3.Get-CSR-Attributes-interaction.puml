@@ -1,0 +1,7 @@
+@startuml
+title Get CSR Attributes
+participant "Secure Node /\nSecure Application" as cr
+participant "Enrollment Service" as es
+cr -> es : Get CSR Attributes Request
+es --> cr : Get CSR Attributes Response
+@enduml

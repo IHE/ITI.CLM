@@ -1,0 +1,15 @@
+@startuml
+title Figure X.4.1-1: Roles and profile boundary
+skinparam shadowing false
+actor "Installer /\nclinical engineer" as inst
+actor "PKI administrator" as adm
+node "Secure Node / Secure Application\n(device, SaMD, service)" as cr
+node "Enrollment Service\n(EST server)" as es
+database "Registration policy:\nidentity allow-list,\none-time credentials" as reg
+node "CA / RA back-office\n(any vendor)" as ca
+adm --> reg : provisions identities / credentials\n(out of scope)
+inst --> cr : supplies EST URI, trust anchor\n(or fingerprint), optional credential
+cr <--> es : DCE transactions (in scope)
+es --> reg : (out of scope)
+es --> ca : issuance (out of scope)
+@enduml

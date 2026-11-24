@@ -1,0 +1,13 @@
+@startuml
+title Figure X.6-1: Domain extension points
+skinparam shadowing false
+rectangle "Domain options (IHE-RO, IHE-RAD, IHE-DEV, other domains)" as dom {
+  card "Certificate content:\nEKUs, SAN/subject structure,\nvalidity, crypto" as prof
+}
+rectangle "DCE base profile" as dce {
+  card "Get CSR Attributes [ITI-Y2]" as csr
+  card "Enroll / Re-enroll" as enr
+}
+prof --> csr : advertised via /csrattrs
+prof --> enr : constrains CSR content and\nissued certificate
+@enduml
