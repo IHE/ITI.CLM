@@ -6,7 +6,7 @@
 
 **Technical Framework Supplement**
 
-**Device Certificate Enrollment (DCE)**
+**Certificate Lifecycle Management (CLM)**
 
 **Revision 0.1 – First Draft (not yet reviewed by the Work Group; pre-Public Comment)**
 
@@ -57,19 +57,19 @@ General information about IHE can be found at [IHE.net](https://www.ihe.net). In
 - [Volume 1 - Profiles](#volume-1---profiles)
     - [Domain-specific additions](#domain-specific-additions)
     - [Add new Section X](#add-new-section-x)
-- [X Device Certificate Enrollment (DCE) Profile](#x-device-certificate-enrollment-dce-profile)
-    - [X.1 DCE Actors, Transactions, and Content Modules](#x1-dce-actors-transactions-and-content-modules)
+- [X Certificate Lifecycle Management (CLM) Profile](#x-certificate-lifecycle-management-clm-profile)
+    - [X.1 CLM Actors, Transactions, and Content Modules](#x1-clm-actors-transactions-and-content-modules)
         - [X.1.1 Actor Descriptions and Actor Profile Requirements](#x11-actor-descriptions-and-actor-profile-requirements)
-    - [X.2 DCE Actor Options](#x2-dce-actor-options)
+    - [X.2 CLM Actor Options](#x2-clm-actor-options)
         - [X.2.1 One-Time Credential Option](#x21-one-time-credential-option)
         - [X.2.2 Bootstrap Distribution of CA Certificates Option](#x22-bootstrap-distribution-of-ca-certificates-option)
         - [X.2.3 SDC Certificate Content Option](#x23-sdc-certificate-content-option)
-    - [X.3 DCE Required Actor Groupings](#x3-dce-required-actor-groupings)
-    - [X.4 DCE Overview](#x4-dce-overview)
+    - [X.3 CLM Required Actor Groupings](#x3-clm-required-actor-groupings)
+    - [X.4 CLM Overview](#x4-clm-overview)
         - [X.4.1 Concepts](#x41-concepts)
         - [X.4.2 Use Cases](#x42-use-cases)
-    - [X.5 DCE Security Considerations](#x5-dce-security-considerations)
-    - [X.6 DCE Cross Profile Considerations](#x6-dce-cross-profile-considerations)
+    - [X.5 CLM Security Considerations](#x5-clm-security-considerations)
+    - [X.6 CLM Cross Profile Considerations](#x6-clm-cross-profile-considerations)
     - [Appendices to Volume 1](#appendices-to-volume-1)
         - [Appendix A – Source Concept Mapping, Protocol Comparison, and Gap Analysis (informative)](#appendix-a--source-concept-mapping-protocol-comparison-and-gap-analysis-informative)
 - [Volume 2 - Transactions](#volume-2---transactions)
@@ -117,7 +117,7 @@ General information about IHE can be found at [IHE.net](https://www.ihe.net). In
     - [3 National Extensions for <Country Name or IHE Organization>](#3-national-extensions-for-country-name-or-ihe-organization)
         - [3.1 Comments](#31-comments)
         - [3.2 IHE <Country Name> Scope of Changes](#32-ihe-country-name-scope-of-changes)
-        - [3.3 DCE Profile](#33-dce-profile)
+        - [3.3 CLM Profile](#33-clm-profile)
     - [4 National Extensions for <Country Name or IHE Organization>](#4-national-extensions-for-country-name-or-ihe-organization)
     - [Appendices to Volume 4](#appendices-to-volume-4)
 
@@ -126,15 +126,15 @@ General information about IHE can be found at [IHE.net](https://www.ihe.net). In
 
 # Introduction to This Supplement
 
-This supplement defines the **Device Certificate Enrollment (DCE) Profile**. DCE lets a device, software-as-a-medical-device (SaMD) component, or infrastructure service obtain, install, and automatically renew the X.509 certificate it needs for Transport Layer Security (TLS), together with the trust anchors required to validate its peers, from any certification authority (CA) that is fronted by a standard enrollment service. In this profile such a device or component is an ATNA Secure Node or Secure Application.
+This supplement defines the **Certificate Lifecycle Management (CLM) Profile**. CLM lets a device, software-as-a-medical-device (SaMD) component, or infrastructure service obtain, install, and automatically renew the X.509 certificate it needs for Transport Layer Security (TLS), together with the trust anchors required to validate its peers, from any certification authority (CA) that is fronted by a standard enrollment service. In this profile such a device or component is an ATNA Secure Node or Secure Application.
 
-DCE profiles the IETF Enrollment over Secure Transport (EST) protocol (RFC 7030), so that commercial and open-source PKI products that already implement EST can serve healthcare devices without product changes, and so that devices need only one enrollment client implementation across IHE domains. Certificate content that is specific to a domain, for example Extended Key Usages (EKUs) and subject alternative name (SAN) structure, is defined by options in that domain's profiles and is conveyed through the standard EST CSR-attributes mechanism.
+CLM profiles the IETF Enrollment over Secure Transport (EST) protocol (RFC 7030), so that commercial and open-source PKI products that already implement EST can serve healthcare devices without product changes, and so that devices need only one enrollment client implementation across IHE domains. Certificate content that is specific to a domain, for example Extended Key Usages (EKUs) and subject alternative name (SAN) structure, is defined by options in that domain's profiles and is conveyed through the standard EST CSR-attributes mechanism.
 
-DCE complements ATNA: ATNA requires Secure Nodes to authenticate with X.509 certificates but does not say how they obtain them (ITI TF-2: 3.19.6.5).
+CLM complements ATNA: ATNA requires Secure Nodes to authenticate with X.509 certificates but does not say how they obtain them (ITI TF-2: 3.19.6.5).
 
 This supplement adds:
 
-- Volume 1: new Section X (DCE Profile), with an Appendix A of candidate background material (mapping of source concepts, protocol comparison, ISO 17090 and IHE-RO RTSEC synergy/gap analysis).
+- Volume 1: new Section X (CLM Profile), with an Appendix A of candidate background material (mapping of source concepts, protocol comparison, ISO 17090 and IHE-RO RTSEC synergy/gap analysis).
 - Volume 2: four new transactions, Get CA Certificates [ITI-Y1], Get CSR Attributes [ITI-Y2], Enroll Certificate [ITI-Y3], Re-enroll Certificate [ITI-Y4].
 - General Introduction Appendices A, B, D: one new actor (Enrollment Service), four transactions, glossary terms. The Secure Node and Secure Application actors are reused from ATNA.
 
@@ -142,26 +142,26 @@ This supplement adds:
 
 | # | Issue | Default taken in this draft |
 |---|-------|-----------------------------|
-| OI-1 | **Profile name/acronym.** The kickoff email proposed CLM, CERT and others. | **DCE – Device Certificate Enrollment** [WG DECISION]. DCE was chosen to express that the profile focuses on device activities against commodity PKI products. The breadth of the original “Certificate Lifecycle Management” title (revocation, operator functions) is only partly covered; see OI-6. Uniqueness of the acronym across IHE domains has not been checked; the closest known acronym is DEC (Device Enterprise Communication, PCD). |
+| OI-1 | **Profile name/acronym.** The first draft was named DCE (Device Certificate Enrollment). The RTSEC and OR.NET groups have since agreed on CLM, because it covers both software systems and devices throughout their certificate lifecycle. Does the scope need to be extended to match the name? | **CLM – Certificate Lifecycle Management**. The transactions in this draft cover enrollment and renewal; revocation and operator functions are only partly covered, see OI-6 and OI-7. Uniqueness of the acronym across IHE domains has not been checked. |
 | OI-2 | **Protocol choice.** EST is the only protocol normatively profiled. ACME, lightweight CMP (RFC 9483), SCEP and BRSKI are compared in Appendix A.2 but not profiled. Is EST the right single base for the PKI vendors (IdenTrust, DigiCert, Keyfactor, Entrust and others)? Which of them support EST `/simplereenroll`, `/csrattrs`, 202-pending and client-certificate authentication? | EST only [WG DECISION]. Vendor support is **[VERIFY]** for every vendor; no vendor claims are made. A PKI-vendor outreach is needed (F2F: “PKI manufacturers are not members of IHE – how do we bring them on board?”); see also OI-20. |
-| OI-3 | **Re-enrollment vs. OR.NET.** The OR.NET draft (R14) states `simplereenroll` is *not used*. The work item requires unattended renewal. | DCE profiles `/simplereenroll` as required for renewal. This is a conflict to resolve with OR.NET. |
-| OI-4 | **Healthcare-specific conventions in the source work.** The source work (OR.NET) defines (a) an *Enrollment OID*: a special identifier placed in the Extended Key Usage (EKU) field of a manufacturer-issued device identity certificate, so that the enrollment service can recognize it as an enrollment certificate; and (b) a cryptographically *signed trusted certificate bundle*: a signed package used to distribute the trust anchors instead of, or in addition to, the standard EST `/cacerts` operation. Commodity EST servers are not known to support either. | Neither is in DCE. Both are SDC-specific and remain open items in the separate SDPi extension supplement (`../DCE_SDPi_Extension/`). DCE obtains equivalent behavior from standard mechanisms: client-certificate authentication against a configured issuer, and `/cacerts`. **[Editorial note: gap recorded in A.1.]** |
-| OI-5 | **ATNA.** DCE reuses the ATNA Secure Node and Secure Application actors. ATNA expects those actors to record audit events (ITI-20). Does claiming DCE require conformance to the ATNA profile as a whole, including auditing, or only the DCE transactions? (F2F: “Is ATNA suitable as a base for all IHE domains?”; IHE-DEV (SDPi issue 362), IHE-RAD and IHE-RO question required auditing.) | X.3 holds placeholder text with `<should / shall – TBD>`; audit triggers are OI-19 [WG DECISION]. Until decided, a DCE Secure Node is not required to implement ITI-20. |
-| OI-6 | **Revocation and incident handling.** The proposal lists revocation workflow and relying-party revocation profiles (CRL, delta CRL, OCSP). EST has no revocation operation. | Out of the DCE transactions. **ATNA review (ITI TF-1: 9; ITI TF-2: 3.19 and 3.20):** ATNA contains no requirement or option for checking certificate revocation (CRL or OCSP), so there is currently no link between the two profiles on this topic. ITI-19 requires validation either by chain to a trusted CA or by direct comparison (3.19.6.1) and states that how certificates are obtained is not specified (3.19.6.5). The “User authentication revocation” item in the ITI-20 audit event list concerns user accounts, not certificates. Options: (a) leave to local policy; (b) a CP to ATNA ITI-19 adding revocation-status checking; (c) an option here or in a sibling profile for revocation-status distribution (CRL, OCSP). X.5 gives guidance only. |
+| OI-3 | **Re-enrollment vs. OR.NET.** The OR.NET draft (R14) states `simplereenroll` is *not used*. The work item requires unattended renewal. | CLM profiles `/simplereenroll` as required for renewal. This is a conflict to resolve with OR.NET. |
+| OI-4 | **Healthcare-specific conventions in the source work.** The source work (OR.NET) defines (a) an *Enrollment OID*: a special identifier placed in the Extended Key Usage (EKU) field of a manufacturer-issued device identity certificate, so that the enrollment service can recognize it as an enrollment certificate; and (b) a cryptographically *signed trusted certificate bundle*: a signed package used to distribute the trust anchors instead of, or in addition to, the standard EST `/cacerts` operation. Commodity EST servers are not known to support either. | Neither is in CLM. Both are SDC-specific and remain open items in the separate SDPi extension supplement (`../DCE_SDPi_Extension/`). CLM obtains equivalent behavior from standard mechanisms: client-certificate authentication against a configured issuer, and `/cacerts`. **[Editorial note: gap recorded in A.1.]** |
+| OI-5 | **ATNA.** CLM reuses the ATNA Secure Node and Secure Application actors. ATNA expects those actors to record audit events (ITI-20). Does claiming CLM require conformance to the ATNA profile as a whole, including auditing, or only the CLM transactions? (F2F: “Is ATNA suitable as a base for all IHE domains?”; IHE-DEV (SDPi issue 362), IHE-RAD and IHE-RO question required auditing.) | X.3 holds placeholder text with `<should / shall – TBD>`; audit triggers are OI-19 [WG DECISION]. Until decided, a CLM Secure Node is not required to implement ITI-20. |
+| OI-6 | **Revocation and incident handling.** The proposal lists revocation workflow and relying-party revocation profiles (CRL, delta CRL, OCSP). EST has no revocation operation. | Out of the CLM transactions. **ATNA review (ITI TF-1: 9; ITI TF-2: 3.19 and 3.20):** ATNA contains no requirement or option for checking certificate revocation (CRL or OCSP), so there is currently no link between the two profiles on this topic. ITI-19 requires validation either by chain to a trusted CA or by direct comparison (3.19.6.1) and states that how certificates are obtained is not specified (3.19.6.5). The “User authentication revocation” item in the ITI-20 audit event list concerns user accounts, not certificates. Options: (a) leave to local policy; (b) a CP to ATNA ITI-19 adding revocation-status checking; (c) an option here or in a sibling profile for revocation-status distribution (CRL, OCSP). X.5 gives guidance only. |
 | OI-7 | **Operator (PKI administrator) functions.** Revocation management, RA configuration, audit, archive, dashboards. | Out of scope; PKI internals are explicitly outside the profile (F2F slide "Keep the work item bounded"). A *capability checklist* for Enrollment Services is in X.4.1.6 (informative). |
-| OI-8 | **Device identity.** A PKI that issues device certificates needs a stable, unique device identifier that it can authorize and place in the certificate. How is that identity (for example serial number or software instance ID) established, authenticated and represented? Identity tied to a replaceable physical component is discussed in X.4.1.7. | DCE requires only that the Enrollment Service authenticates an initial credential (a device identity certificate per IEEE 802.1AR IDevID, or a one-time credential) and that the identity in the CSR matches the authenticated identity; the identifier format is not defined here. SDC-specific identity content (UDI-derived identifiers) is expected to be defined by an SDPi option (the SDC Certificate Content Option, X.2.3, placeholder). |
+| OI-8 | **Device identity.** A PKI that issues device certificates needs a stable, unique device identifier that it can authorize and place in the certificate. How is that identity (for example serial number or software instance ID) established, authenticated and represented? Identity tied to a replaceable physical component is discussed in X.4.1.7. | CLM requires only that the Enrollment Service authenticates an initial credential (a device identity certificate per IEEE 802.1AR IDevID, or a one-time credential) and that the identity in the CSR matches the authenticated identity; the identifier format is not defined here. SDC-specific identity content (UDI-derived identifiers) is expected to be defined by an SDPi option (the SDC Certificate Content Option, X.2.3, placeholder). |
 | OI-9 | **Authorization model.** The source work offers a pre-registered allow-list (zero touch), manual approval, and a one-time password. Which are baseline and which are options? | Allow-list and approval (HTTP 202) are baseline Enrollment Service behavior (X.1.1.2); the One-Time Credential Option is the only option for this decision (X.2.1), kept for security reasons. |
 | OI-10 | **Trust-anchor bootstrap.** EST `/cacerts` can be requested over a TLS connection the device cannot yet authenticate, which is unauthenticated on first use (RFC 7030 §4.1.1). | Baseline: the Secure Node can authenticate the Enrollment Service's TLS certificate from a trust anchor configured before first use. The unauthenticated first-use method is added as an **option** (Bootstrap Distribution of CA Certificates Option, X.2.2), not standard behavior. RFC 7030 §4.1.1 still requires an authorized user to verify the CA certificate against out-of-band data such as a fingerprint. Offline/headless provisioning of trust anchors is not specified. |
-| OI-11 | **Crypto agility and PQC.** The proposal asks for crypto agility with PQC "on the horizon". | DCE is algorithm-neutral; algorithms are set by the certificate profile. Whether EST/PKCS#10 can carry PQC keys and signatures **[VERIFY – IETF LAMPS work]** is open. |
+| OI-11 | **Crypto agility and PQC.** The proposal asks for crypto agility with PQC "on the horizon". | CLM is algorithm-neutral; algorithms are set by the certificate profile. Whether EST/PKCS#10 can carry PQC keys and signatures **[VERIFY – IETF LAMPS work]** is open. |
 | OI-12 | **ISO 17090 and IHE-RO RTSEC.** Alignment not yet assessed from primary sources. | Preliminary tables in A.3 and A.4 with explicit gaps. A.4 is a placeholder: no RTSEC text was available to the editor. |
-| OI-13 | **Digital signature use cases.** The kickoff list included electronic-signature use cases. | Out of scope; DCE addresses TLS/device authentication certificates. Signature certificates are an ISO 17090 theme (A.3). |
+| OI-13 | **Digital signature use cases.** The kickoff list included electronic-signature use cases. | Out of scope; CLM addresses TLS/device authentication certificates. Signature certificates are an ISO 17090 theme (A.3). |
 | OI-14 | **Minimum certificate content.** Should this profile state minimum content requirements for issued certificates (keyUsage, EKU serverAuth/clientAuth, SAN types), or leave content wholly to domain options? | A minimal baseline is in X.1.1.2 (requirement 7) and X.4.1.4; domain options may refine it. |
-| OI-15 | **Validity period.** ATNA ITI-19 recommends a maximum certificate lifetime of 2 years **[VERIFY wording]**. With automated renewal much shorter lifetimes become feasible. | DCE sets no maximum; certificate profile does. |
-| OI-17 | **Ad-hoc (direct-trust) profile.** The source work defines an “ad-hoc profile” for small installations (manufacturer-issued certificates, manually installed trust anchors, per-device allow-lists, no central service). Note the **terminology collision** with WS-Discovery “ad hoc” *discovery* mode in SDPi. ATNA ITI-19 (3.19.6.1.2) already permits direct certificate validation. | **Open item.** Not part of DCE (its answer for “no PKI” is an off-the-shelf EST service, Use Case 4). Carried as an open item in the SDPi extension, which is the only place it could live because it is SDC-specific. Decision needed: drop, or define there as an alternative to DCE. |
-| OI-18 | **`/csrattrs` is the extension point for domain certificate content but is a weak spot.** RFC 7030's CSR-attributes encoding was ambiguous (corrected by RFC 8951 §4 and further clarified by the IETF LAMPS work published as **RFC 9908** (Proposed Standard, January 2026; updates RFC 7030 and RFC 9148, per the RFC Editor page)); server support varies, e.g. DigiCert documents `/csrattrs` for Device Trust Manager but it was not confirmed for Trust Lifecycle Manager (A.2). | DCE requires RFC 8951 and RFC 9908 behaviour for ITI-Y2, which is optional. If many CAs lack `/csrattrs`, domain options must also publish their certificate content in documentation/CA templates. |
+| OI-15 | **Validity period.** ATNA ITI-19 recommends a maximum certificate lifetime of 2 years **[VERIFY wording]**. With automated renewal much shorter lifetimes become feasible. | CLM sets no maximum; certificate profile does. |
+| OI-17 | **Ad-hoc (direct-trust) profile.** The source work defines an “ad-hoc profile” for small installations (manufacturer-issued certificates, manually installed trust anchors, per-device allow-lists, no central service). Note the **terminology collision** with WS-Discovery “ad hoc” *discovery* mode in SDPi. ATNA ITI-19 (3.19.6.1.2) already permits direct certificate validation. | **Open item.** Not part of CLM (its answer for “no PKI” is an off-the-shelf EST service, Use Case 4). Carried as an open item in the SDPi extension, which is the only place it could live because it is SDC-specific. Decision needed: drop, or define there as an alternative to CLM. |
+| OI-18 | **`/csrattrs` is the extension point for domain certificate content but is a weak spot.** RFC 7030's CSR-attributes encoding was ambiguous (corrected by RFC 8951 §4 and further clarified by the IETF LAMPS work published as **RFC 9908** (Proposed Standard, January 2026; updates RFC 7030 and RFC 9148, per the RFC Editor page)); server support varies, e.g. DigiCert documents `/csrattrs` for Device Trust Manager but it was not confirmed for Trust Lifecycle Manager (A.2). | CLM requires RFC 8951 and RFC 9908 behaviour for ITI-Y2, which is optional. If many CAs lack `/csrattrs`, domain options must also publish their certificate content in documentation/CA templates. |
 | OI-19 | **ATNA audit triggers.** If actors are grouped with ATNA (X.3), which ATNA audit events apply? Candidates: *Application Activity* (start/stop of the enrollment client or service), *Security Alert* (failed authentication, rejected CSR, unknown identity, expired credential), and others such as *Node Authentication Failure*, *Network Entry*, *Audit Log Used*, and administrator actions on the approved-identity list. Which are mandatory, which optional, and are new event type codes needed? (F2F: IHE-DEV/RAD/RO question required auditing; SDPi issue 362.) Checked against DICOM PS3.15 Annex A.5: *Application Activity* (A.5.3.1, EventID 110100, application start/stop) and *Security Alert* (A.5.3.11, EventID 110113, e.g. node authentication failure) exist as defined messages; *Network Entry* and *Audit Log Used* could not be confirmed and *User Authentication* appears only as an example EventID. **[VERIFY the remaining names in the current PS3.15 A.5.3 index]** | Placeholder grouping text only; no event is required yet. Ask the ITI and DEV/RO/RAD groups. |
 | OI-20 | **Who claims the Enrollment Service actor?** PKI vendors (IdenTrust, DigiCert, Keyfactor, Entrust) are not IHE members. The Enrollment Service requirements apply to the EST interface of a vendor's product, or of a gateway that a hospital or integrator runs in front of its CA. | The actor is kept; CA/RA internals are out of scope (Figure X.4.1-1). How the actor is claimed (vendor or integrator Integration Statement) is to be decided with the vendor outreach in OI-2. |
-| OI-21 | **TLS requirement by reference.** DCE states its TLS requirement by reference to the ATNA option “STX: TLS 1.3 Default with TLS 1.2 Fallback” proposed in CP-ITI-1332 (BCP 195), without requiring the Enrollment Service to be an ATNA actor. The section number (ITI TF-2: 3.19.6.2.x) is a placeholder. | Depends on the outcome and numbering of CP-ITI-1332. |
+| OI-21 | **TLS requirement by reference.** CLM states its TLS requirement by reference to the ATNA option “STX: TLS 1.3 Default with TLS 1.2 Fallback” proposed in CP-ITI-1332 (BCP 195), without requiring the Enrollment Service to be an ATNA actor. The section number (ITI TF-2: 3.19.6.2.x) is a placeholder. | Depends on the outcome and numbering of CP-ITI-1332. |
 | OI-22 | **Named options.** IHE minimizes options. Current options: One-Time Credential (X.2.1, security), Bootstrap Distribution of CA Certificates (X.2.2, an RFC 7030 choice), and the SDC Certificate Content Option (X.2.3), a placeholder that points to an SDPi option in the way ATNA's Radiology Audit Trail Option points to RAD TF-3. | Confirm each, or fold into baseline. |
 
 # Closed Issues
@@ -192,9 +192,9 @@ Add the following actors to the IHE Technical Frameworks General Introduction Ap
 
 | Actor Name | Definition |
 |------------|------------|
-| Enrollment Service | An actor that exposes the DCE (EST) interface to Secure Nodes and Secure Applications. It acts as the registration authority (RA): it authenticates and authorizes enrollment requests and obtains certificate issuance from a certification authority (CA), which it may operate itself or reach through a vendor interface. |
+| Enrollment Service | An actor that exposes the CLM (EST) interface to Secure Nodes and Secure Applications. It acts as the registration authority (RA): it authenticates and authorizes enrollment requests and obtains certificate issuance from a certification authority (CA), which it may operate itself or reach through a vendor interface. |
 
-The Secure Node and Secure Application actors are defined by ATNA and are reused unchanged; DCE adds transactions to them.
+The Secure Node and Secure Application actors are defined by ATNA and are reused unchanged; CLM adds transactions to them.
 
 ## Appendix B - Transactions
 
@@ -246,29 +246,29 @@ None.
 
 > Reserve a section number in ITI TF-1 and replace "X" throughout.
 
-# X Device Certificate Enrollment (DCE) Profile
+# X Certificate Lifecycle Management (CLM) Profile
 
-The Device Certificate Enrollment (DCE) Profile lets a Secure Node (or Secure Application) obtain and automatically maintain the certificate it needs for TLS from the organization's PKI, without manually transferring certificate signing requests or hand-installing certificates and trust anchors. An installer supplies the Secure Node with the address of the enrollment service and a way to authenticate itself; the Secure Node then generates its own key, requests its certificate over the network, installs the CA trust anchors, and renews before expiry without downtime.
+The Certificate Lifecycle Management (CLM) Profile lets a Secure Node (or Secure Application) obtain and automatically maintain the certificate it needs for TLS from the organization's PKI, without manually transferring certificate signing requests or hand-installing certificates and trust anchors. An installer supplies the Secure Node with the address of the enrollment service and a way to authenticate itself; the Secure Node then generates its own key, requests its certificate over the network, installs the CA trust anchors, and renews before expiry without downtime.
 
-DCE is a **transport/workflow profile** (it defines transactions between two actors; it defines no content module).
+CLM is a **transport/workflow profile** (it defines transactions between two actors; it defines no content module).
 
-DCE does not define a new PKI protocol. It selects and constrains the IETF EST protocol (RFC 7030), which commercial PKI products implement, and it leaves CA internals, revocation infrastructure and clinical certificate policy to their owners.
+CLM does not define a new PKI protocol. It selects and constrains the IETF EST protocol (RFC 7030), which commercial PKI products implement, and it leaves CA internals, revocation infrastructure and clinical certificate policy to their owners.
 
-DCE reuses the Secure Node and Secure Application actors of the ATNA Profile as the device actors. In this profile, “Secure Node” means a Secure Node or a Secure Application.
+CLM reuses the Secure Node and Secure Application actors of the ATNA Profile as the device actors. In this profile, “Secure Node” means a Secure Node or a Secure Application.
 
-## X.1 DCE Actors, Transactions, and Content Modules
+## X.1 CLM Actors, Transactions, and Content Modules
 
 General definitions of actors are given in the Technical Frameworks General Introduction Appendix A. IHE Transactions are in Appendix B. Both appendices are at <https://profiles.ihe.net/GeneralIntro/index.html>.
 
-Figure X.1-1 shows the actors directly involved in the DCE Profile and the transactions between them.
+Figure X.1-1 shows the actors directly involved in the CLM Profile and the transactions between them.
 
-![Figure X.1-1: DCE Actor Diagram](media/fig-X.1-1-actors.png)
+![Figure X.1-1: CLM Actor Diagram](media/fig-X.1-1-actors.png)
 
-**Figure X.1-1: DCE Actor Diagram**
+**Figure X.1-1: CLM Actor Diagram**
 
-Table X.1-1 lists the transactions for each actor directly involved in the DCE Profile. To claim compliance with this profile, an actor shall support all required transactions (labeled "R") and may support the optional transactions (labeled "O").
+Table X.1-1 lists the transactions for each actor directly involved in the CLM Profile. To claim compliance with this profile, an actor shall support all required transactions (labeled "R") and may support the optional transactions (labeled "O").
 
-**Table X.1-1: DCE Profile – Actors and Transactions**
+**Table X.1-1: CLM Profile – Actors and Transactions**
 
 | Actors | Transactions | Initiator or Responder | Optionality | Reference |
 |--------|--------------|------------------------|-------------|-----------|
@@ -301,7 +301,7 @@ Requirements:
 6. The Secure Node shall initiate re-enrollment without operator action when the remaining validity of its operational certificate falls below a configurable threshold, and shall retry with back-off on failure (Section X.4.2.3).
 7. The Secure Node shall periodically refresh CA certificates (ITI-Y1) and update its trust store without interrupting communication.
 8. The Secure Node shall expose to an authorized administrator the identity, validity and issuer of its operational certificate and the list of installed trust anchors (supports operator audit).
-9. When the operational certificate expires or enrollment fails repeatedly, the Secure Node shall alert an administrator by a mechanism of its choice. It is not a DCE requirement that normal operation continue.
+9. When the operational certificate expires or enrollment fails repeatedly, the Secure Node shall alert an administrator by a mechanism of its choice. It is not a CLM requirement that normal operation continue.
 10. The Secure Node shall use TLS as specified in ITI TF-2: 3.19.6.2.x (STX: TLS 1.3 Default with TLS 1.2 Fallback Option), which applies BCP 195, and shall not use TLS early data (0-RTT). **[Editorial note: section number is a placeholder from CP-ITI-1332; see OI-21.]**
 
 #### X.1.1.2 Enrollment Service
@@ -322,11 +322,11 @@ Requirements:
 7. The Enrollment Service shall use TLS as specified in ITI TF-2: 3.19.6.2.x (STX: TLS 1.3 Default with TLS 1.2 Fallback Option), which applies BCP 195, and shall not use TLS early data (0-RTT). **[Editorial note: section number is a placeholder from CP-ITI-1332; see OI-21.]**
 8. Unless an option states otherwise, the Enrollment Service shall issue X.509 v3 certificates (RFC 5280) whose keyUsage and extendedKeyUsage permit TLS server and client authentication (`id-kp-serverAuth`, `id-kp-clientAuth`) and that carry the device's identity in subjectAltName (dNSName, iPAddress, uniformResourceIdentifier) and/or subject, using an algorithm acceptable to the Secure Node (OI-11).
 
-## X.2 DCE Actor Options
+## X.2 CLM Actor Options
 
 Options that may be selected for each actor in this profile are listed in Table X.2-1. Dependencies between options, when applicable, are specified in notes.
 
-**Table X.2-1: DCE – Actors and Options**
+**Table X.2-1: CLM – Actors and Options**
 
 | Actor | Option Name | Volume and Section |
 |-------|-------------|--------------------|
@@ -354,20 +354,20 @@ When a Secure Node has no trust anchor with which to authenticate the Enrollment
 
 The SDC Certificate Content Option defines certificate content requirements for IEEE 11073 SDC devices. A Secure Node that supports this option is grouped with an SDPi SOMDS Provider, SOMDS Consumer or SOMDS Discovery Proxy, and shall request and install a certificate that meets the content requirements of DEV SDPi: **TBD (placeholder; see the SDPi Certificate Management Extension)**. An Enrollment Service that supports this option shall issue certificates with that content when requested.
 
-## X.3 DCE Required Actor Groupings
+## X.3 CLM Required Actor Groupings
 
 This profile requires the groupings in Table X.3-1 (placeholder).
 
-**Table X.3-1: DCE – Required Actor Groupings**
+**Table X.3-1: CLM – Required Actor Groupings**
 
-| DCE Actor | Actor to be grouped with | Reference | Content Bindings Reference |
+| CLM Actor | Actor to be grouped with | Reference | Content Bindings Reference |
 |-----------|--------------------------|-----------|----------------------------|
 | Secure Node / Secure Application | None (these actors are defined by ATNA; see the audit placeholder below) | – | – |
 | Enrollment Service | **<ATNA Secure Node or Secure Application – TBD, OI-5>** | ITI TF-1: 9 | – |
 
-**ATNA audit (placeholder – see OI-5 and OI-19).** A Secure Node that claims DCE and an Enrollment Service **<should / shall – TBD>** record the audit events listed in Table X.3-2 and send them to an Audit Record Repository using the ATNA Record Audit Event transaction [ITI-20]. The TLS requirement of X.1.1.1 and X.1.1.2 is stated by reference and does not require the Enrollment Service to be grouped with an ATNA actor (OI-21).
+**ATNA audit (placeholder – see OI-5 and OI-19).** A Secure Node that claims CLM and an Enrollment Service **<should / shall – TBD>** record the audit events listed in Table X.3-2 and send them to an Audit Record Repository using the ATNA Record Audit Event transaction [ITI-20]. The TLS requirement of X.1.1.1 and X.1.1.2 is stated by reference and does not require the Enrollment Service to be grouped with an ATNA actor (OI-21).
 
-**Table X.3-2: DCE – Audit triggers (placeholder; applicability to be decided, OI-19)**
+**Table X.3-2: CLM – Audit triggers (placeholder; applicability to be decided, OI-19)**
 
 | Trigger (ATNA event) | Secure Node | Enrollment Service | Notes |
 |----------------------|-------------|--------------------|-------|
@@ -377,14 +377,14 @@ This profile requires the groupings in Table X.3-1 (placeholder).
 
 Other groupings:
 
-- The certificate obtained through DCE is the certificate used for ATNA Authenticate Node [ITI-19].
+- The certificate obtained through CLM is the certificate used for ATNA Authenticate Node [ITI-19].
 - Domain actors (for example RO Treatment Delivery Device, RAD Acquisition Modality, DEV SOMDS Provider/Consumer, SDC Discovery Proxy) are grouped with a Secure Node or Secure Application to obtain their TLS certificates. Domain options define such groupings; see X.6.
 
-## X.4 DCE Overview
+## X.4 CLM Overview
 
 ### X.4.1 Concepts
 
-**Roles and boundary.** A PKI exposes the device-facing Enrollment Service, which is an actor in this profile. DCE standardizes the Secure Node-to-Enrollment Service interaction only. What lies behind the Enrollment Service (the CA and RA back-office) is out of scope.
+**Roles and boundary.** A PKI exposes the device-facing Enrollment Service, which is an actor in this profile. CLM standardizes the Secure Node-to-Enrollment Service interaction only. What lies behind the Enrollment Service (the CA and RA back-office) is out of scope.
 
 ![Figure X.4.1-1: Roles and profile boundary](media/fig-X.4-1-roles.png)
 
@@ -402,15 +402,15 @@ Other groupings:
 
 #### X.4.1.2 Trust anchors
 
-The Secure Node must trust the CA chain that issues its peers' certificates. DCE distributes this via Get CA Certificates. The first retrieval is authenticated by a trust anchor configured before first use or, with the Bootstrap Distribution of CA Certificates Option, is only as trustworthy as the out-of-band check of the anchor (fingerprint, or any equivalent process); subsequent refreshes are authenticated by the already-installed anchors. CA rollover is supported by EST's rollover certificates (RFC 7030 §4.1.3).
+The Secure Node must trust the CA chain that issues its peers' certificates. CLM distributes this via Get CA Certificates. The first retrieval is authenticated by a trust anchor configured before first use or, with the Bootstrap Distribution of CA Certificates Option, is only as trustworthy as the out-of-band check of the anchor (fingerprint, or any equivalent process); subsequent refreshes are authenticated by the already-installed anchors. CA rollover is supported by EST's rollover certificates (RFC 7030 §4.1.3).
 
 #### X.4.1.3 Authorization
 
-Authentication proves *who is asking*; the Enrollment Service must also decide *whether that identity may have a certificate*, and with what content. DCE supports (a) pre-registered identity allow-list, (b) administrator approval of pending identities (202), and (c) one-time credentials.
+Authentication proves *who is asking*; the Enrollment Service must also decide *whether that identity may have a certificate*, and with what content. CLM supports (a) pre-registered identity allow-list, (b) administrator approval of pending identities (202), and (c) one-time credentials.
 
 #### X.4.1.4 Certificate content
 
-DCE does not define certificate content that is specific to a domain; domain-specific options (for example the SDC Certificate Content Option, X.2.3) may do so. In general the operational certificate is an X.509 v3 certificate (RFC 5280) for TLS server and client authentication whose identity is carried in subjectAltName and/or subject. Minimum requirements for issued certificates are stated in X.1.1.2 (requirement 8).
+CLM does not define certificate content that is specific to a domain; domain-specific options (for example the SDC Certificate Content Option, X.2.3) may do so. In general the operational certificate is an X.509 v3 certificate (RFC 5280) for TLS server and client authentication whose identity is carried in subjectAltName and/or subject. Minimum requirements for issued certificates are stated in X.1.1.2 (requirement 8).
 
 > **[Editorial note: placeholder. Should this profile carry minimum certificate content requirements, or leave all content to domain options? See OI-14.]**
 
@@ -418,13 +418,13 @@ DCE does not define certificate content that is specific to a domain; domain-spe
 
 Requirements follow RFC 7030, including `Content-Type: application/pkcs10` requests, `application/pkcs7-mime` responses and the well-known URI `/.well-known/est/[label/]<operation>`. EST requires TLS. Appendix A.2 compares EST to ACME, CMP, SCEP and BRSKI and explains the choice.
 
-**ATNA.** ATNA ITI-19 requires TLS authentication of nodes with X.509 certificates and states that it does not specify how certificates and keys are obtained or exchanged (ITI TF-2: 3.19.6.5). DCE addresses that provisioning step. ATNA does not currently address certificate revocation checking (OI-6).
+**ATNA.** ATNA ITI-19 requires TLS authentication of nodes with X.509 certificates and states that it does not specify how certificates and keys are obtained or exchanged (ITI TF-2: 3.19.6.5). CLM addresses that provisioning step. ATNA does not currently address certificate revocation checking (OI-6).
 
-**ISO 17090.** ISO 17090 (health informatics, public key infrastructure) defines, among other things, certificate profiles (Part 2) and CA policy requirements (Part 3). DCE defines no certificate content or CA policy, so it neither requires nor conflicts with ISO 17090; a domain option could reference ISO 17090-2 content. See A.3. **[Editorial note: based on public abstracts only; verify against the purchased text.]**
+**ISO 17090.** ISO 17090 (health informatics, public key infrastructure) defines, among other things, certificate profiles (Part 2) and CA policy requirements (Part 3). CLM defines no certificate content or CA policy, so it neither requires nor conflicts with ISO 17090; a domain option could reference ISO 17090-2 content. See A.3. **[Editorial note: based on public abstracts only; verify against the purchased text.]**
 
 #### X.4.1.6 Enrollment Service capability checklist
 
-The proposal lists capabilities of a CA/RA that DCE-adopting deployments depend on but DCE does not test. A checklist of what an adopting organization should ask of a PKI product:
+The proposal lists capabilities of a CA/RA that CLM-adopting deployments depend on but CLM does not test. A checklist of what an adopting organization should ask of a PKI product:
 
 - Issues certificates according to externally supplied certificate profiles (validity, KU/EKU including custom OIDs).
 - Algorithm agility (RSA, ECDSA; ability to add new algorithms).
@@ -444,7 +444,7 @@ A device may contain several physical components, one of which holds the private
 | Identity = key-holding component | The identity names the component that holds the keys, not the device. The component can be replaced without reconfiguration, but the old identity must be revoked and the new one approved at the Enrollment Service. | Feasible; the identity no longer matches printed markings such as the UDI. |
 | Same identity, new certificate | A new device identity certificate with the same identity is issued for the replacement component. | Feasible only if the Enrollment Service can distinguish the two certificates (identity plus a differentiator, i.e. effectively a new identity) and revokes everything issued under the old one. |
 
-DCE does not choose among these. The manufacturer decides, provided that the identity presented in the certificate is unique. Consequences for DCE actors are specified in X.1.1.2 and 3.Y3 (identity of the CSR must match the authenticating credential; an administrator must be able to revoke or replace an approved identity). Domain options may bind the identity to a UDI-derived value (for example the SDC Certificate Content Option).
+CLM does not choose among these. The manufacturer decides, provided that the identity presented in the certificate is unique. Consequences for CLM actors are specified in X.1.1.2 and 3.Y3 (identity of the CSR must match the authenticating credential; an administrator must be able to revoke or replace an approved identity). Domain options may bind the identity to a UDI-derived value (for example the SDC Certificate Content Option).
 
 ### X.4.2 Use Cases
 
@@ -549,15 +549,15 @@ An off-the-shelf Enrollment Service implementing this profile is installed and r
 
 ###### X.4.2.4.2.2 Main Flow
 
-As Use Cases 1 to 3. Only the existence of the service differs; no actors, transactions or options are added. An ad-hoc (direct-trust) profile is **not** part of DCE (OI-17). **[Editorial note: the OR.NET ad-hoc profile; see A.1.]**
+As Use Cases 1 to 3. Only the existence of the service differs; no actors, transactions or options are added. An ad-hoc (direct-trust) profile is **not** part of CLM (OI-17). **[Editorial note: the OR.NET ad-hoc profile; see A.1.]**
 
 ###### X.4.2.4.2.3 Post-conditions
 
 Secure Nodes hold operational certificates validated by a common trust anchor; no self-signed certificates and no disabled path validation are needed.
 
-## X.5 DCE Security Considerations
+## X.5 CLM Security Considerations
 
-DCE is itself a security profile. The threats below are a starting point. **[Editorial note: adapted from the OR.NET STRIDE analysis (Annex D, incomplete in the source). OR.NET is not a normative standard, so this note and the mentions below are removed from the final text.]**
+CLM is itself a security profile. The threats below are a starting point. **[Editorial note: adapted from the OR.NET STRIDE analysis (Annex D, incomplete in the source). OR.NET is not a normative standard, so this note and the mentions below are removed from the final text.]**
 
 | Threat | Mitigation |
 |--------|------------|
@@ -568,30 +568,30 @@ DCE is itself a security profile. The threats below are a starting point. **[Edi
 | Compromised Secure Node requests additional capabilities (privilege escalation through EKUs) | Enrollment Service issues only configured/understood extensions; may require administrator confirmation when a known identity requests more privileges. **[Editorial note: OR.NET Annex C describes the trade-off between putting EKUs in the identity certificate (more control, more operations) and not (OI-4).]** |
 | Man-in-the-middle on enrollment | TLS required by EST; Secure Node validates the server against installed anchors. |
 | Enrollment Service unavailable at renewal time | Renewal begins early, retries with back-off; alert before expiry. |
-| Revoked/compromised certificates | **Relying-party revocation checking is out of DCE transactions, and ATNA has no revocation-checking requirement to link to (OI-6).** Guidance: CRLs allow frequent update with long validity to tolerate disconnected networks; short certificate lifetimes limit exposure; devices should distinguish *revoked*, *expired* and *revocation status unknown*, and avoid presenting clinical users with alarms they cannot act on. OCSP being removed as a CA/Browser Forum requirement applies to public web PKI **[VERIFY]** and should not be assumed for private PKI. **[Editorial note: guidance derived from OR.NET Annex F.]** |
+| Revoked/compromised certificates | **Relying-party revocation checking is out of CLM transactions, and ATNA has no revocation-checking requirement to link to (OI-6).** Guidance: CRLs allow frequent update with long validity to tolerate disconnected networks; short certificate lifetimes limit exposure; devices should distinguish *revoked*, *expired* and *revocation status unknown*, and avoid presenting clinical users with alarms they cannot act on. OCSP being removed as a CA/Browser Forum requirement applies to public web PKI **[VERIFY]** and should not be assumed for private PKI. **[Editorial note: guidance derived from OR.NET Annex F.]** |
 
 Cryptography: algorithms and key sizes are set by the configured certificate profile and national guidance. **[Editorial note: OR.NET references BSI TR-02102-1; a US or IHE-wide reference is an open item.]** Private keys should be held in protected storage (TPM/HSM) where available.
 
-DCE audit requirements are placeholders (X.3, 3.Y3.6; see OI-5, OI-19).
+CLM audit requirements are placeholders (X.3, 3.Y3.6; see OI-5, OI-19).
 
-## X.6 DCE Cross Profile Considerations
+## X.6 CLM Cross Profile Considerations
 
-**ATNA (Audit Trail and Node Authentication).** ATNA requires Secure Nodes to authenticate using X.509 certificates (ITI-19 Authenticate Node). A Secure Node that provides DCE and ATNA uses the same operational certificate for both. DCE addresses the provisioning gap in ATNA. ATNA does not require certificate revocation checking (OI-6).
+**ATNA (Audit Trail and Node Authentication).** ATNA requires Secure Nodes to authenticate using X.509 certificates (ITI-19 Authenticate Node). A Secure Node that provides CLM and ATNA uses the same operational certificate for both. CLM addresses the provisioning gap in ATNA. ATNA does not require certificate revocation checking (OI-6).
 
-**Domain options.** DCE is reusable infrastructure. A domain that needs additional certificate content or identity binding defines an option that references DCE, in the way ATNA lists the Radiology Audit Trail Option and points to RAD TF-3. Such an option may define:
+**Domain options.** CLM is reusable infrastructure. A domain that needs additional certificate content or identity binding defines an option that references CLM, in the way ATNA lists the Radiology Audit Trail Option and points to RAD TF-3. Such an option may define:
 
 - **Certificate content**: required EKUs/KUs, SAN and subject structure, validity, algorithms, expected CA path (for example IHE-RO bindings of DICOM AE Title; IHE-DEV SDC device identifiers and SDC-specific EKUs).
 - Any **domain-specific identity binding**.
 
-Certificate content is conveyed to the Secure Node via Get CSR Attributes [ITI-Y2] and enforced by the Enrollment Service when issuing. Domain options **shall not** modify DCE transactions; they constrain content. **[Editorial note: placeholder; the final option structure depends on the domains' decisions.]**
+Certificate content is conveyed to the Secure Node via Get CSR Attributes [ITI-Y2] and enforced by the Enrollment Service when issuing. Domain options **shall not** modify CLM transactions; they constrain content. **[Editorial note: placeholder; the final option structure depends on the domains' decisions.]**
 
 ![Figure X.6-1: Domain extension points](media/fig-X.6-1-domain-extension.png)
 
 **Figure X.6-1: Domain extension points**
 
-**DICOM / DICOMweb / HL7 / FHIR.** The transport security of these standards uses certificates but does not define how they are obtained; DCE fills that gap.
+**DICOM / DICOMweb / HL7 / FHIR.** The transport security of these standards uses certificates but does not define how they are obtained; CLM fills that gap.
 
-**IEEE 11073 SDC / IHE DEV SDPi.** SDC has its own certificate and trust requirements (participant key purpose EKUs, peer-level allow/deny decisions, SDC-specific alerting on certificate problems) that do not apply to a modality or PACS. They are therefore **not in DCE**; they are defined in a separate supplement, the *SDPi Certificate Management Extension*, which populates SDPi Appendix 2:C.3 and 2:C.4. The DCE hook is the SDC Certificate Content Option (X.2.3).
+**IEEE 11073 SDC / IHE DEV SDPi.** SDC has its own certificate and trust requirements (participant key purpose EKUs, peer-level allow/deny decisions, SDC-specific alerting on certificate problems) that do not apply to a modality or PACS. They are therefore **not in CLM**; they are defined in a separate supplement, the *SDPi Certificate Management Extension*, which populates SDPi Appendix 2:C.3 and 2:C.4. The CLM hook is the SDC Certificate Content Option (X.2.3).
 
 ---
 
@@ -601,11 +601,11 @@ Certificate content is conveyed to the Secure Node via Get CSR Attributes [ITI-Y
 
 > **[Editorial note: Appendix A is candidate material gathered during drafting (source-concept mapping, protocol comparison, vendor evidence, ISO 17090 and RTSEC analysis). Some of it may become appendices of the final profile; the rest is background for the Work Group. It is kept here deliberately, and it is the one place where OR.NET is named.]**
 
-#### A.1 Mapping of OR.NET concepts to DCE and commodity PKI terminology
+#### A.1 Mapping of OR.NET concepts to CLM and commodity PKI terminology
 
 The goal is to use terms and mechanisms vendors already implement. Where OR.NET has no commodity counterpart, it is marked **GAP**.
 
-| OR.NET concept | Commodity PKI / EST equivalent | DCE treatment |
+| OR.NET concept | Commodity PKI / EST equivalent | CLM treatment |
 |----------------|--------------------------------|---------------|
 | Mediator | EST server / RA in front of a CA | *Enrollment Service* actor |
 | Approval Mediator | EST server supporting 202/`Retry-After` | Baseline Enrollment Service behavior (X.1.1.2, req. 5) |
@@ -620,16 +620,16 @@ The goal is to use terms and mechanisms vendors already implement. Where OR.NET 
 | CSR with requested EKUs | PKCS#10 with extensionRequest; advertised by `/csrattrs` | ITI-Y2 / ITI-Y3 |
 | Mediator issues subset of requested EKUs (R24) | Standard RA policy behaviour | Enrollment Service req. 3 |
 | Trusted certificate bundle (signed) | EST `/cacerts` (+ rollover); possibly TUF-like or CMS-signed distribution | **GAP**: signed bundle not in EST; see OI-4 |
-| Enrollment OID EKU (R19) | None standard | **GAP**: not required in DCE; OI-4 |
+| Enrollment OID EKU (R19) | None standard | **GAP**: not required in CLM; OI-4 |
 | EKU in enrollment certificate (Variant 2) | RA-checked entitlements from IDevID extensions | Not required; OR.NET Annex C rationale retained |
-| `simplereenroll` not used (R14) | EST `/simplereenroll`, supported by common EST servers **[VERIFY]** | **CONFLICT**: DCE requires it (OI-3). Note RFC 7030 §4.2.2 requires CSR Subject/SAN identical to the certificate being renewed, so identity changes require a fresh Enroll |
-| Ad-hoc profile (manufacturer-signed certs, manual trust anchors/allow-lists) | Direct trust / peer pinning | Out of scope; the DCE answer for "no PKI" is an off-the-shelf EST service |
+| `simplereenroll` not used (R14) | EST `/simplereenroll`, supported by common EST servers **[VERIFY]** | **CONFLICT**: CLM requires it (OI-3). Note RFC 7030 §4.2.2 requires CSR Subject/SAN identical to the certificate being renewed, so identity changes require a fresh Enroll |
+| Ad-hoc profile (manufacturer-signed certs, manual trust anchors/allow-lists) | Direct trust / peer pinning | Out of scope; the CLM answer for "no PKI" is an off-the-shelf EST service |
 | Device identity vs. UDI, component replacement (Annex E) | 802.1AR identity in subject `serialNumber` / SAN hardwareModuleName **[VERIFY]** | Informative; OI-8 |
 | Revocation rationale (Annex F): CRL with short update cycle | CRL / delta CRL; OCSP | Informative guidance only (X.5, OI-6) |
 | CRL/ALERT_CONDITION behaviours | Device-side policy | Domain concern |
 | Normative language SHALL/SHOULD/MAY, ICS tables | IHE Integration Statement / Conformance | IHE conventions apply |
 
-**Disposition of SDC-specific rows.** The following rows are SDC-specific and are carried in the SDPi Certificate Management Extension, not DCE: Enrollment OID EKU, SDC EKUs and participant key purposes, signed trusted bundle, ad-hoc (direct-trust) profile, disabling system functions on missing EKUs, CRL-failure alerting, and peer allow-lists. The device identity / component replacement row stays here as a Volume 1 concept (X.4.1.7).
+**Disposition of SDC-specific rows.** The following rows are SDC-specific and are carried in the SDPi Certificate Management Extension, not CLM: Enrollment OID EKU, SDC EKUs and participant key purposes, signed trusted bundle, ad-hoc (direct-trust) profile, disabling system functions on missing EKUs, CRL-failure alerting, and peer allow-lists. The device identity / component replacement row stays here as a Volume 1 concept (X.4.1.7).
 
 **Source quality note.** The OR.NET repository is an early draft: its abstract is placeholder text, several definitions are "TODO", the password-flow section is empty and the STRIDE table has template rows. The mapping above reflects the text as found, not final OR.NET positions.
 
@@ -669,25 +669,25 @@ Publicly described structure (verify): Part 1, *Overview of digital certificate 
 | Topic | Synergy | Gap / risk | Action |
 |-------|---------|------------|--------|
 | Certificate content for devices (Part 2) | A domain option or national profile could adopt the Part 2 device identity profile unchanged, supplied through `/csrattrs` and CA templates. | Whether commercial CAs can issue Part 2 extensions (e.g. certificate policy identifiers, healthcare-specific attributes) from standard templates **[VERIFY]**. Part 2 is a *content* profile; it defines no enrollment protocol. | Compare Part 2 device fields to X.4.1.4; decide whether a domain option normatively references Part 2. |
-| Certificate services overview (Part 1) | Terminology and entity model (organization, person, device, application) may align with DCE's Secure Node actor. | Part 1 is oriented to healthcare professionals and organizations; role of devices needs checking. | Review entity definitions; align glossary. |
-| CA policy (Part 3) | A deployment using a healthcare CA may need Part 3 conformance. | CA governance is outside DCE; commodity PKI vendors may not claim it. | State in X.4.1.6 that DCE neither requires nor precludes Part 3-conformant CAs. |
-| Part 4: digital signatures for healthcare documents (ISO 17090-4; 2026 edition per ISO catalogue listing) | Healthcare signature profiles (CAdES/XAdES/PAdES/JAdES per catalogue abstract) relate to the kickoff item "electronic signature use cases". | DCE addresses TLS/device authentication certificates; signature certificates have different key usages and may need other enrollment channels (OI-13). | Decide whether a sibling profile is needed; no DCE dependency. |
-| Part 5: authentication using healthcare PKI credentials (ISO 17090-5:2017) | Describes procedures for validating an entity's credential in healthcare information systems per catalogue abstract; directly relevant to how relying parties validate DCE-issued certificates (X.5, OI-6). | Scope reportedly excludes authorization and signature formats. Whether it covers device-to-device TLS authentication is unknown. | Read Part 5 validation procedures; align DCE relying-party guidance (X.5) and ATNA ITI-19. |
-| Interoperability across organizations | ISO 17090 targets cross-organization trust; DCE focuses on a single organization's PKI. | Cross-organization trust (bridge CA, cross certification) is untreated. | Note as future work. |
+| Certificate services overview (Part 1) | Terminology and entity model (organization, person, device, application) may align with CLM's Secure Node actor. | Part 1 is oriented to healthcare professionals and organizations; role of devices needs checking. | Review entity definitions; align glossary. |
+| CA policy (Part 3) | A deployment using a healthcare CA may need Part 3 conformance. | CA governance is outside CLM; commodity PKI vendors may not claim it. | State in X.4.1.6 that CLM neither requires nor precludes Part 3-conformant CAs. |
+| Part 4: digital signatures for healthcare documents (ISO 17090-4; 2026 edition per ISO catalogue listing) | Healthcare signature profiles (CAdES/XAdES/PAdES/JAdES per catalogue abstract) relate to the kickoff item "electronic signature use cases". | CLM addresses TLS/device authentication certificates; signature certificates have different key usages and may need other enrollment channels (OI-13). | Decide whether a sibling profile is needed; no CLM dependency. |
+| Part 5: authentication using healthcare PKI credentials (ISO 17090-5:2017) | Describes procedures for validating an entity's credential in healthcare information systems per catalogue abstract; directly relevant to how relying parties validate CLM-issued certificates (X.5, OI-6). | Scope reportedly excludes authorization and signature formats. Whether it covers device-to-device TLS authentication is unknown. | Read Part 5 validation procedures; align CLM relying-party guidance (X.5) and ATNA ITI-19. |
+| Interoperability across organizations | ISO 17090 targets cross-organization trust; CLM focuses on a single organization's PKI. | Cross-organization trust (bridge CA, cross certification) is untreated. | Note as future work. |
 | Terminology | None identified | ISO terms may conflict with IETF/IEEE usage | Glossary review |
 
 #### A.4 IHE-RO RTSEC synergy / gap analysis (placeholder)
 
-The editor had no RTSEC document. Public searches did not locate it. The proposal states only that RTSEC/IHE-RO independently identified the same problem for DICOM TLS and related communication. **No claims about RTSEC content are made here.** The editor does not know where RTSEC material is published; the proposal and kickoff email identify the RTSEC/IHE-RO co-chair and mention an RTSEC monthly meeting, so the material should be requested from the co-chair directly. Pointers for the RTSEC co-chair to check: the "Security Considerations" sections of the IHE-RO Technical Framework Rev 3.0 Vol 1 (2025-09-05) and DICOM Supplement 230 (secure transport connection profiles based on BCP 195), which DCE's TLS requirement (X.1.1.2) should stay consistent with. To be completed by the RTSEC co-chair (proposal editor):
+The editor had no RTSEC document. Public searches did not locate it. The proposal states only that RTSEC/IHE-RO independently identified the same problem for DICOM TLS and related communication. **No claims about RTSEC content are made here.** The editor does not know where RTSEC material is published; the proposal and kickoff email identify the RTSEC/IHE-RO co-chair and mention an RTSEC monthly meeting, so the material should be requested from the co-chair directly. Pointers for the RTSEC co-chair to check: the "Security Considerations" sections of the IHE-RO Technical Framework Rev 3.0 Vol 1 (2025-09-05) and DICOM Supplement 230 (secure transport connection profiles based on BCP 195), which CLM's TLS requirement (X.1.1.2) should stay consistent with. To be completed by the RTSEC co-chair (proposal editor):
 
 | Topic | Question for RTSEC | Possible synergy | Possible gap |
 |-------|--------------------|------------------|--------------|
 | Certificate profile | What are RTSEC's EKU, SAN and subject requirements for treatment delivery, planning, OIS and archive actors? | Express as a domain option via `/csrattrs`. | Conflicts with X.4.1.4 baseline? |
 | Identity binding | How are AE Titles bound to certificates? | Domain identity binding in X.6. | AE Title not certificate-native; SAN encoding needed. |
-| Enrollment | What enrollment mechanism does RTSEC assume or require? | If EST, adopt DCE directly. | If manual or other protocol, define migration. |
-| Trust | What trust-store and CA-path expectations? | "Narrowed PKI path" (proposal). | Could require CA path algorithm constraints that DCE leaves to profile. |
+| Enrollment | What enrollment mechanism does RTSEC assume or require? | If EST, adopt CLM directly. | If manual or other protocol, define migration. |
+| Trust | What trust-store and CA-path expectations? | "Narrowed PKI path" (proposal). | Could require CA path algorithm constraints that CLM leaves to profile. |
 | Revocation | CRL/OCSP expectations? | Align with OI-6. | |
-| Validity and renewal | Expected lifetimes and renewal processes? | DCE renewal | |
+| Validity and renewal | Expected lifetimes and renewal processes? | CLM renewal | |
 | ISO 17090 | Does RTSEC reference it? | Common reference | |
 
 ---
@@ -766,7 +766,7 @@ Per RFC 7030 §4.1.3.
 
 #### 3.Y1.6.1 Security Audit Considerations
 
-DCE defines no audit events for this transaction as a *requirement*. When grouped with ATNA, the Enrollment Service should record CA certificate distribution requests (informative).
+CLM defines no audit events for this transaction as a *requirement*. When grouped with ATNA, the Enrollment Service should record CA certificate distribution requests (informative).
 
 ---
 
@@ -877,7 +877,7 @@ HTTP `POST` to `…/est/[<label>/]simpleenroll`; body is a base64 PKCS#10 CSR (`
 - By default: TLS client certificate authentication using the device identity certificate. The CSR identity shall equal the identity in that certificate. **[Editorial note: OR.NET R16.]**
 - With the One-Time Credential Option: HTTP authentication per RFC 7030 §3.2.3.
 - The CSR may omit proof-of-possession linking. The Enrollment Service shall accept a CSR without linking; it may require it for specific identities. **[Editorial note: OR.NET R22.]**
-- RFC 7030 `fullcmc` and `serverkeygen` are not used by DCE.
+- RFC 7030 `fullcmc` and `serverkeygen` are not used by CLM.
 
 ##### 3.Y3.4.1.3 Expected Actions
 
@@ -1057,7 +1057,7 @@ Not applicable at this stage.
 
 Not applicable. National extensions may later reference national PKI policy and cryptographic guidance (for example BSI TR-02102-1). **[Editorial note: referenced by OR.NET.]**
 
-### 3.3 DCE Profile
+### 3.3 CLM Profile
 
 Not applicable.
 

@@ -1,1 +1,1 @@
-pandoc -r gfm --template=https://github.com/IHE/publications/wiki/files/ihe_template.html --metadata title="DCE" --metadata path-prefix="../../" -w html -o index.html IHE_ITI_Suppl_DCE.md
+pandoc -r gfm --template=https://github.com/IHE/publications/wiki/files/ihe_template.html --metadata title="CLM" --metadata path-prefix="../../" -w html -o index.html IHE_ITI_Suppl_CLM.md
