@@ -9,7 +9,7 @@ database "Registration policy:\nidentity allow-list,\none-time credentials" as r
 node "CA / RA back-office\n(any vendor)" as ca
 adm --> reg : provisions identities / credentials\n(out of scope)
 inst --> cr : supplies EST URI, trust anchor\n(or fingerprint), optional credential
-cr <--> es : DCE transactions (in scope)
+cr <--> es : CLM transactions (in scope)
 es --> reg : (out of scope)
 es --> ca : issuance (out of scope)
 @enduml

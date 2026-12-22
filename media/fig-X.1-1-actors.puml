@@ -1,9 +1,9 @@
 @startuml
-title Figure X.1-1: DCE Actor Diagram
+title Figure X.1-1: CLM Actor Diagram
 skinparam componentStyle rectangle
 skinparam shadowing false
 component "ATNA: Secure Node /\nSecure Application" as cr
-component "DCE: Enrollment Service" as es
+component "CLM: Enrollment Service" as es
 rectangle "CA / RA back-office\n(out of scope)" as ca
 cr -right-> es : Get CA Certificates [ITI-Y1]\nGet CSR Attributes [ITI-Y2] (optional)\nEnroll Certificate [ITI-Y3]\nRe-enroll Certificate [ITI-Y4]
 es .. ca : vendor interface\n(out of scope)

@@ -4,7 +4,7 @@ skinparam shadowing false
 rectangle "Domain options (IHE-RO, IHE-RAD, IHE-DEV, other domains)" as dom {
   card "Certificate content:\nEKUs, SAN/subject structure,\nvalidity, crypto" as prof
 }
-rectangle "DCE base profile" as dce {
+rectangle "CLM base profile" as clm {
   card "Get CSR Attributes [ITI-Y2]" as csr
   card "Enroll / Re-enroll" as enr
 }

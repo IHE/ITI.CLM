@@ -5,9 +5,9 @@ node "Off-the-shelf Enrollment Service\n(commercial or open-source EST + CA)" as
 node "Device A" as a
 node "Device B" as b
 node "Device C" as c
-a --> svc : same DCE transactions
-b --> svc : same DCE transactions
-c --> svc : same DCE transactions
+a --> svc : same CLM transactions
+b --> svc : same CLM transactions
+c --> svc : same CLM transactions
 note right of svc
   Replaces self-signed certificates and
   disabled path validation. No custom scripts.
