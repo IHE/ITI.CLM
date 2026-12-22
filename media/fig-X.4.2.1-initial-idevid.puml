@@ -1,0 +1,22 @@
+@startuml
+title Figure X.4.2.1-1: Use Case 1 - Initial enrollment authenticated by a device identity certificate
+participant "PKI administrator" as adm
+participant "Secure Node /\nSecure Application" as cr
+participant "Enrollment Service" as es
+== Pre-conditions ==
+adm -> es : register device identity (serial / IDevID subject)\nand trusted IDevID issuer(s)
+adm -> cr : (via installer) EST URI + CA trust anchor\n(or fingerprint, Bootstrap option)
+== Get CA Certificates [ITI-Y1] ==
+cr -> es : GET /.well-known/est/cacerts (TLS, bootstrap trust)
+es --> cr : CA certificate chain
+cr -> cr : authenticate server with trust anchor\n(or verify fingerprint, Bootstrap option),\ninstall trust anchors
+== Enroll Certificate [ITI-Y3] ==
+cr -> cr : generate key pair, build PKCS#10 CSR
+cr -> es : POST /simpleenroll (TLS client cert = IDevID)
+alt identity registered
+  es --> cr : 200 operational certificate (LDevID)
+else not yet registered
+  es --> cr : 202 Retry-After
+  cr -> cr : wait, retry
+end
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+title Figure X.4.2.4-1: Use Case 4 - Deployment without an enterprise PKI
+skinparam shadowing false
+node "Off-the-shelf Enrollment Service\n(commercial or open-source EST + CA)" as svc
+node "Device A" as a
+node "Device B" as b
+node "Device C" as c
+a --> svc : same DCE transactions
+b --> svc : same DCE transactions
+c --> svc : same DCE transactions
+note right of svc
+  Replaces self-signed certificates and
+  disabled path validation. No custom scripts.
+end note
+@enduml

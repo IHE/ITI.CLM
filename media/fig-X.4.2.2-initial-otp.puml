@@ -1,0 +1,15 @@
+@startuml
+title Figure X.4.2.2-1: Use Case 2 - Initial enrollment authenticated by a one-time credential
+participant "PKI administrator" as adm
+participant "Installer" as inst
+participant "Secure Node /\nSecure Application" as cr
+participant "Enrollment Service" as es
+adm -> es : create one-time credential bound to\nexpected identity / certificate profile
+adm -> inst : deliver credential (out-of-band)
+inst -> cr : enter EST URI, trust anchor (or fingerprint), credential
+cr -> es : GET /cacerts (verify server with trust anchor,\nor fingerprint under Bootstrap option)
+es --> cr : CA chain
+cr -> es : POST /simpleenroll\nHTTP auth (RFC 7030 3.2.3) over TLS
+es -> es : validate credential, mark used
+es --> cr : 200 operational certificate
+@enduml

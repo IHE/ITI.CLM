@@ -1,0 +1,7 @@
+@startuml
+title Enroll Certificate
+participant "Secure Node /\nSecure Application" as cr
+participant "Enrollment Service" as es
+cr -> es : Enroll Certificate Request
+es --> cr : Enroll Certificate Response
+@enduml

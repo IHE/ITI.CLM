@@ -1,0 +1,20 @@
+@startuml
+title Figure X.4.2.3-1: Use Case 3 - Unattended renewal and trust anchor refresh
+participant "Secure Node /\nSecure Application" as cr
+participant "Enrollment Service" as es
+loop periodically, and when remaining validity < renewal threshold
+  cr -> es : GET /cacerts (TLS validated with installed anchors)
+  es --> cr : current CA chain (incl. rollover certs)
+  cr -> cr : update trust store (no downtime)
+end
+cr -> cr : validity threshold reached
+cr -> es : POST /simplereenroll\n(TLS client cert = current operational cert)
+alt success
+  es --> cr : 200 new certificate
+  cr -> cr : install new certificate, switch listeners
+else 202 pending
+  es --> cr : 202 Retry-After
+else failure / certificate expired
+  cr -> cr : raise alert, fall back to\nUse Case 1 or 2 (re-bootstrap)
+end
+@enduml
